@@ -1,0 +1,17 @@
+{
+  "name": "magic-super-wallet",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "node scripts-check.js"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^9.1.2",
+    "ethers": "^6.13.5"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.38.1"
+  }
+}

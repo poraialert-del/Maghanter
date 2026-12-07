@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090d18">
+  <title>MAGIC SUPER WALLET | DotOne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">M</span><span><b>MAGIC</b><small>YOUR WALLET. YOUR BLOCKS. YOUR MAGIC.</small></span></a>
+    <div class="top-actions"><span id="networkPill" class="pill muted">در حال بررسی شبکه…</span><button id="langBtn" class="icon-btn" aria-label="زبان">EN</button></div>
+  </header>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="side-label">منوی اصلی</div>
+      <nav id="nav">
+        <button class="nav-item active" data-page="home">⌂ <span>داشبورد</span></button>
+        <button class="nav-item" data-page="wallet">◈ <span>کیف پول</span></button>
+        <button class="nav-item" data-page="hunter">▦ <span>شکارچی بلاک</span></button>
+        <button class="nav-item" data-page="message">✉ <span>پیام آن‌چین</span></button>
+        <button class="nav-item" data-page="explorer">⌕ <span>کاوشگر بلاک</span></button>
+        <button class="nav-item" data-page="nft">◇ <span>گالری NFT</span></button>
+        <button class="nav-item" data-page="alerts">♧ <span>هشدارها</span></button>
+        <button class="nav-item" data-page="assistant">✧ <span>دستیار هوشمند</span></button>
+        <button class="nav-item" data-page="revenue">▤ <span>درآمد MAGIC</span></button>
+        <button class="nav-item hidden" id="adminNav" data-page="admin">⚙ <span>مدیریت</span></button>
+      </nav>
+      <div class="sidebar-foot"><span class="live-dot"></span> اتصال مستقیم به DotOne</div>
+    </aside>
+    <main class="main">
+      <section id="page-home" class="page active">
+        <div class="hero">
+          <div><span class="eyebrow">DOTONE SMART CHAIN · 505</span><h1>قدرت بلاکچین، <em>در دستان تو.</em></h1><p>یک مرکز فرماندهی برای کیف پول، بلاک‌ها و تراکنش‌های DotOne.</p></div>
+          <div class="hero-orb"><div class="orb-core">M</div><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>آخرین بلاک</span><strong id="latestBlock">—</strong><small id="blockTime">در انتظار RPC</small></article>
+          <article class="stat-card"><span>موجودی DOTO</span><strong id="homeBalance">—</strong><small id="homeAddress">کیف پول متصل نیست</small></article>
+          <article class="stat-card"><span>قیمت گس</span><strong id="gasPrice">—</strong><small>DOTO / gas unit</small></article>
+          <article class="stat-card"><span>وضعیت شبکه</span><strong id="chainStatus">بررسی…</strong><small>Chain ID: 505</small></article>
+        </div>
+        <div class="section-head"><div><span class="eyebrow">LIVE NETWORK</span><h2>نمای زنده شبکه</h2></div><button class="ghost-btn" id="refreshNetwork">به‌روزرسانی ↻</button></div>
+        <div class="panel"><div class="panel-head"><b>بلاک‌های اخیر</b><span class="live-label"><i></i> زنده</span></div><div id="recentBlocks" class="block-list"><div class="empty">در حال دریافت داده واقعی از RPC…</div></div></div>
+        <p class="disclaimer">اطلاعات شبکه مستقیماً از RPC دریافت می‌شود. زمان رسیدن بلاک و هرگونه پیش‌بینی صرفاً تخمینی است.</p>
+      </section>
+
+      <section id="page-wallet" class="page">
+        <div class="page-heading"><span class="eyebrow">NON-CUSTODIAL</span><h1>کیف پول MAGIC</h1><p>کلید خصوصی فقط روی دستگاه شما نگهداری می‌شود.</p></div>
+        <div class="panel wallet-panel">
+          <div class="panel-head"><b>کیف پول محلی</b><span id="walletState" class="pill muted">قفل</span></div>
+          <div id="walletLocked">
+            <div class="wallet-actions"><button class="gold-btn" id="createWallet">ساخت کیف پول جدید</button><button class="ghost-btn" id="restoreWallet">بازیابی با عبارت ۱۲ کلمه‌ای</button></div>
+            <div id="walletSetup" class="setup-box hidden">
+              <label id="phraseLabel" class="hidden">عبارت بازیابی را در جای امن یادداشت کنید؛ هرگز برای کسی ارسال نکنید.</label><textarea id="seedPhrase" class="phrase-box hidden" readonly></textarea>
+              <label>رمز عبور محلی</label><input id="walletPassword" type="password" minlength="10" placeholder="حداقل ۱۰ کاراکتر">
+              <button id="saveWallet" class="gold-btn">رمزگذاری و ذخیره روی همین دستگاه</button>
+              <small>ذخیره‌سازی با PBKDF2 + AES-GCM در مرورگر انجام می‌شود.</small>
+            </div>
+            <div id="restoreBox" class="setup-box hidden"><label>عبارت بازیابی ۱۲ کلمه‌ای</label><textarea id="restorePhrase" placeholder="word1 word2 ..."></textarea><label>رمز عبور جدید</label><input id="restorePassword" type="password" placeholder="حداقل ۱۰ کاراکتر"><button id="doRestore" class="gold-btn">بازیابی و رمزگذاری</button></div>
+            <div id="unlockBox" class="setup-box hidden"><label>رمز عبور کیف پول</label><input id="unlockPassword" type="password"><button id="unlockWallet" class="gold-btn">باز کردن قفل</button></div>
+          </div>
+          <div id="walletUnlocked" class="hidden">
+            <div class="balance-box"><span>موجودی قابل مشاهده</span><strong id="walletBalance">— DOTO</strong><small id="walletAddress">—</small><button class="ghost-btn" id="copyAddress">کپی آدرس</button></div>
+            <div class="form-grid"><div><label>آدرس گیرنده</label><input id="sendTo" placeholder="0x..."></div><div><label>مقدار DOTO</label><input id="sendAmount" type="number" min="0" step="any" placeholder="0.0"></div></div>
+            <div class="button-row"><button id="estimateSend" class="ghost-btn">برآورد کارمزد</button><button id="sendDoto" class="gold-btn">ارسال DOTO</button><button id="lockWallet" class="danger-btn">قفل کیف پول</button></div>
+            <div id="sendEstimate" class="notice"></div>
+          </div>
+        </div>
+        <div class="panel"><div class="panel-head"><b>اتصال کیف پول مرورگر</b><span class="pill muted">MetaMask / SafePal / injected</span></div><p class="muted-text">برای امضای تراکنش با کیف پولی مانند SafePal، از مرورگر داخلی آن استفاده کنید.</p><button id="connectInjected" class="gold-btn">اتصال کیف پول مرورگر</button><div id="injectedInfo" class="notice"></div></div>
+      </section>
+
+      <section id="page-hunter" class="page">
+        <div class="page-heading"><span class="eyebrow">MAGIC BLOCK HUNTER</span><h1>شکارچی بلاک</h1><p>بلاک هدف را پیدا کن و فاصله آن را با ارتفاع فعلی شبکه ببین.</p></div>
+        <div class="panel">
+          <label>شماره بلاک هدف</label><input id="targetBlock" type="number" min="1" placeholder="مثلاً 20000000">
+          <div class="quick-targets"><button data-target="20000000">20M</button><button data-target="21000000">21M</button><button data-target="25000000">25M</button><button data-target="30000000">30M</button><button data-target="50000000">50M</button><button data-target="100000000">100M</button></div>
+          <div class="button-row"><button id="checkTarget" class="gold-btn">محاسبه فاصله</button><button id="findRound" class="ghost-btn">یافتن بلاک رُند بعدی</button></div>
+          <div class="hunter-result"><div><small>بلاک فعلی</small><strong id="hunterCurrent">—</strong></div><div><small>فاصله</small><strong id="hunterDistance">—</strong></div><div><small>زمان تخمینی</small><strong id="hunterEta">—</strong></div></div>
+          <div id="roundPatterns" class="pattern-list">الگوها: 000 · 0000 · 00000 · 111111 · 222222 · 555555 · 666666 · 777777 · 888888 · 999999</div>
+        </div>
+      </section>
+
+      <section id="page-message" class="page">
+        <div class="page-heading"><span class="eyebrow">ON-CHAIN MESSAGE</span><h1>پیام روی بلاکچین</h1><p>متن فارسی، انگلیسی یا ایموجی را به داده UTF-8/HEX تبدیل کن.</p></div>
+        <div class="panel"><label>متن پیام</label><textarea id="chainMessage" rows="5" placeholder="پیام خود را بنویسید…"></textarea><div class="split-info"><span id="messageLength">۰ بایت</span><span>UTF-8 → HEX</span></div><label>داده HEX</label><textarea id="messageHex" readonly rows="4" dir="ltr"></textarea><label class="checkline"><input type="checkbox" id="selfMessage" checked> ارسال تراکنش صفر DOTO به خودم</label><div class="button-row"><button id="convertMessage" class="ghost-btn">تبدیل به HEX</button><button id="sendMessage" class="gold-btn">امضا و ثبت پیام</button></div><div id="messageResult" class="notice"></div></div>
+      </section>
+
+      <section id="page-explorer" class="page">
+        <div class="page-heading"><span class="eyebrow">DOTONE EXPLORER</span><h1>کاوشگر بلاک</h1><p>جست‌وجو در داده‌های عمومی زنجیره.</p></div>
+        <div class="panel"><div class="search-row"><input id="explorerQuery" placeholder="شماره بلاک، هش تراکنش یا آدرس 0x…"><button id="explorerSearch" class="gold-btn">جست‌وجو</button></div><div id="explorerResult" class="explorer-result muted-text">عبارت جست‌وجو را وارد کنید.</div></div>
+        <div class="panel"><div class="panel-head"><b>آخرین بلاک‌ها</b><button id="loadBlocks" class="ghost-btn">بارگذاری</button></div><div id="explorerBlocks" class="block-list"></div></div>
+      </section>
+
+      <section id="page-nft" class="page"><div class="page-heading"><span class="eyebrow">DIGITAL COLLECTIBLES</span><h1>گالری NFT</h1><p>نمایش NFTها با اتصال قرارداد و ایندکسر معتبر امکان‌پذیر است.</p></div><div class="panel"><div class="empty">هنوز قرارداد مجموعه یا سرویس ایندکس NFT پیکربندی نشده است. برای جلوگیری از نمایش مالکیت جعلی، این بخش خالی می‌ماند.</div></div></section>
+
+      <section id="page-alerts" class="page"><div class="page-heading"><span class="eyebrow">SMART ALERTS</span><h1>هشدارهای هوشمند</h1><p>هشدارهای مرورگر برای رویدادهای این نشست.</p></div><div class="panel"><button id="enableNotifications" class="gold-btn">فعال‌سازی اعلان مرورگر</button><div id="alertStatus" class="notice"></div><p class="muted-text">برای هشدار دائمی در پس‌زمینه، سرویس اعلان سمت سرور و ثبت آدرس کیف پول لازم است؛ این نسخه اعلان دائمی را ادعا نمی‌کند.</p></div></section>
+
+      <section id="page-assistant" class="page"><div class="page-heading"><span class="eyebrow">MAGIC AI</span><h1>دستیار MAGIC</h1><p>پرسش درباره شبکه و امکانات اپلیکیشن.</p></div><div class="panel"><div id="chatLog" class="chat-log"><div class="chat-bubble bot">سلام! درباره بلاک، گس یا امکانات MAGIC سؤال کن. داده زنده شبکه را از داشبورد بررسی کن.</div></div><div class="search-row"><input id="aiQuestion" placeholder="سؤالت را بنویس…"><button id="askAI" class="gold-btn">ارسال</button></div><small class="muted-text">در صورت تنظیم AI_API_KEY در Netlify، پاسخ هوش مصنوعی فعال می‌شود؛ در غیر این صورت پاسخ راهنمای داخلی ارائه می‌شود.</small></div></section>
+
+      <section id="page-revenue" class="page"><div class="page-heading"><span class="eyebrow">TRANSPARENT FEES</span><h1>درآمد MAGIC</h1><p>کارمزد اعلام‌شده: 0.5 DOTO برای هر سفارش تأییدشده.</p></div><div class="panel"><div class="fee-card"><span>کارمزد خدمات</span><strong>0.5 DOTO</strong><small>گس شبکه جداگانه است و قبل از تأیید نمایش داده می‌شود.</small></div><label>کیف پول درآمد</label><div class="address-line" dir="ltr">0x34B7954D90E7c0e95e90fB66FBf3EEE8945d73Cb</div><p class="muted-text">آمار درآمد تنها پس از راه‌اندازی ذخیره‌سازی پایدار و ثبت پرداخت‌های واقعی قابل نمایش است. پرداختی در این صفحه به‌صورت خودکار برداشت نمی‌شود.</p><div id="revenueStatus" class="notice">وضعیت: آمار زنده هنوز پیکربندی نشده است.</div></div></section>
+
+      <section id="page-admin" class="page"><div class="page-heading"><span class="eyebrow">PRIVATE COMMAND CENTER</span><h1>مرکز مدیریت</h1><p>دسترسی فقط برای کیف پول مالک و پس از تأیید امضای سرور.</p></div><div class="panel"><div id="adminAuth"><button id="adminLogin" class="gold-btn">ورود مدیر با امضای کیف پول</button></div><div id="adminData" class="hidden"><div class="stats-grid"><article class="stat-card"><span>کاربران ثبت‌شده</span><strong id="adminUsers">—</strong></article><article class="stat-card"><span>سفارش‌ها</span><strong id="adminOrders">—</strong></article><article class="stat-card"><span>درآمد ثبت‌شده</span><strong id="adminRevenue">—</strong></article></div><button id="adminLogout" class="danger-btn">خروج از مدیریت</button></div><div id="adminStatus" class="notice"></div></div></section>
+
+      <footer>MAGIC SUPER WALLET <span>POWERED BY DOTONE</span><a href="https://dotscan.one" target="_blank" rel="noreferrer">DotScan ↗</a></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>
